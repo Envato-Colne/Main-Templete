@@ -18,11 +18,18 @@
   },
   "hero": {
     "title": "A ready website for your business, Arabic from the first line",
-    "text": "Pick a template designed for your field. We set it up with your name and content, in Arabic and English.",
+    "text": "Type your business name and see it on a website before you decide. Then we set it up in Arabic and English.",
     "question": "Pick your field",
     "whatsapp": "Message us on WhatsApp",
     "all": "Browse all templates",
-    "view": "See template"
+    "nameLabel": "Type your business name",
+    "namePlaceholder": "Example: Future Schools",
+    "nameDefault": "Your business",
+    "screen": "Concept website for {name}",
+    "concept": "First concept",
+    "conceptText": "The final design follows your identity",
+    "order": "Order this website",
+    "orderMessage": "Hello, I would like a website for my business: {name} ({activity})"
   },
   "about": {
     "label": "About us",
@@ -411,5 +418,77 @@
     "emptyTitle": "No template matches this",
     "emptyText": "Try another word or remove the filters. If you still cannot find it, message us and we will build it.",
     "reset": "Remove filters"
+  },
+  "preview": {
+    "school": {
+      "tagline": "Learning that builds tomorrow",
+      "button": "Register a student",
+      "menu": [
+        "Stages",
+        "Admissions",
+        "Activities"
+      ],
+      "points": [
+        "Online admission",
+        "School calendar",
+        "School news"
+      ]
+    },
+    "nursery": {
+      "tagline": "First steps, happy start",
+      "button": "Book a visit",
+      "menu": [
+        "Our day",
+        "Programs",
+        "Enrol"
+      ],
+      "points": [
+        "Every age group",
+        "Daily schedule",
+        "Photo gallery"
+      ]
+    },
+    "hospital": {
+      "tagline": "Care your family can trust",
+      "button": "Book a visit",
+      "menu": [
+        "Clinics",
+        "Doctors",
+        "Booking"
+      ],
+      "points": [
+        "Appointments",
+        "Find a doctor",
+        "Insurance list"
+      ]
+    },
+    "company": {
+      "tagline": "We turn plans into projects",
+      "button": "Request a quote",
+      "menu": [
+        "Services",
+        "Work",
+        "About"
+      ],
+      "points": [
+        "Quote requests",
+        "Our projects",
+        "Company profile"
+      ]
+    },
+    "store": {
+      "tagline": "Everything you need in one place",
+      "button": "Shop now",
+      "menu": [
+        "Categories",
+        "Offers",
+        "Cart"
+      ],
+      "points": [
+        "Online payment",
+        "Order tracking",
+        "Home delivery"
+      ]
+    }
   }
 }
