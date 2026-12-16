@@ -1,13 +1,12 @@
-import Link from "next/link";
-import { useTranslations } from "next-intl";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import Sea from "@/components/Sea";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("notFound");
+  return { title: t("title") };
+}
 
 export default function NotFound() {
-  const t = useTranslations();
-  return (
-    <div className="container-page py-28 text-center">
-      <h1 className="text-3xl font-bold">{t("notFound.title")}</h1>
-      <p className="mb-8 mt-4 text-muted">{t("notFound.text")}</p>
-      <Link href="/templates" className="btn btn-primary">{t("hero.all")}</Link>
-    </div>
-  );
+  return <Sea />;
 }

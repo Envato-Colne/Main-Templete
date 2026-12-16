@@ -189,8 +189,14 @@
     "rights": "All rights reserved"
   },
   "notFound": {
-    "title": "This page does not exist",
-    "text": "The link may have changed. All templates are on one page."
+    "title": "This page is at the bottom of the sea",
+    "text": "Drag a digit and throw it back in, or move the browser window to make waves.",
+    "home": "Home",
+    "templates": "All templates",
+    "wave": "Send a wave",
+    "shake": "Shake the sea",
+    "level": "Water level",
+    "textTouch": "Drag a digit and throw it back in, or touch the water to make waves."
   },
   "categories": {
     "school": {
