@@ -2,19 +2,33 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 
-const sandColors = ["#f4c98b", "#e9a869", "#d98f5b", "#ffe0b0"];
-
-type Grain = {
+type Flake = {
   fromX: number;
   fromY: number;
   toX: number;
   toY: number;
-  lift: number;
-  drift: number;
+  sway: number;
+  turns: number;
+  size: number;
   delay: number;
-  sand: string;
+  frost: string;
   color: string;
 };
+
+function makeFlake() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 32;
+  canvas.height = 32;
+  const pen = canvas.getContext("2d")!;
+  const glow = pen.createRadialGradient(16, 16, 0, 16, 16, 16);
+  glow.addColorStop(0, "rgba(255,255,255,1)");
+  glow.addColorStop(0.35, "rgba(240,248,255,0.95)");
+  glow.addColorStop(0.6, "rgba(205,226,255,0.35)");
+  glow.addColorStop(1, "rgba(205,226,255,0)");
+  pen.fillStyle = glow;
+  pen.fillRect(0, 0, 32, 32);
+  return canvas;
+}
 
 function loadSvg(svg: SVGElement, width: number, height: number) {
   const copy = svg.cloneNode(true) as SVGElement;
@@ -72,7 +86,7 @@ async function readColors(screen: HTMLElement, step: number) {
   return { pixels: pen.getImageData(0, 0, columns, rows).data, columns, rows };
 }
 
-export default function Sand({
+export default function Snow({
   scene,
   screen,
   duration,
@@ -92,6 +106,7 @@ export default function Sand({
     let frame = 0;
     let stopped = false;
     const pen = canvas.getContext("2d")!;
+    const picture = makeFlake();
     const step = window.innerWidth < 1024 ? 4 : 5;
 
     async function start(canvas: HTMLCanvasElement, target: HTMLElement) {
@@ -105,28 +120,29 @@ export default function Sand({
 
       const left = box.left - area.left;
       const top = box.top - area.top;
-      const wind = left > area.width / 3 ? 1 : -1;
-      const grains: Grain[] = [];
+      const flakes: Flake[] = [];
 
       for (let row = 0; row < rows; row++) {
         for (let column = 0; column < columns; column++) {
           const index = (row * columns + column) * 4;
-          const across = wind === 1 ? column / columns : 1 - column / columns;
-          grains.push({
-            fromX: Math.random() * area.width,
-            fromY: area.height * (0.78 + Math.random() * 0.22),
-            toX: left + column * step,
+          const [r, g, b] = pixels.slice(index, index + 3);
+          const x = left + column * step;
+          flakes.push({
+            fromX: x + (Math.random() - 0.5) * area.width * 0.9,
+            fromY: -20 - Math.random() * area.height * 0.35,
+            toX: x,
             toY: top + row * step,
-            lift: 60 + Math.random() * 220,
-            drift: wind * (40 + Math.random() * 160),
-            delay: across * 0.3 + Math.random() * 0.15,
-            sand: sandColors[Math.floor(Math.random() * sandColors.length)],
-            color: `rgb(${pixels[index]},${pixels[index + 1]},${pixels[index + 2]})`,
+            sway: 15 + Math.random() * 70,
+            turns: 1 + Math.random() * 1.6,
+            size: 4 + Math.random() ** 3 * 15,
+            delay: (1 - row / rows) * 0.32 + Math.random() * 0.16,
+            frost: `rgb(${170 + r * 0.33},${182 + g * 0.28},${200 + b * 0.21})`,
+            color: `rgb(${r},${g},${b})`,
           });
         }
       }
 
-      for (const reveal of document.querySelectorAll(".sand-reveal")) {
+      for (const reveal of document.querySelectorAll(".snow-reveal")) {
         for (const animation of reveal.getAnimations()) {
           animation.currentTime = 0;
         }
@@ -140,16 +156,27 @@ export default function Sand({
         if (time >= 1.35) return;
 
         pen.globalAlpha = Math.min(1, Math.max(0, (1.35 - time) / 0.25));
-        for (const grain of grains) {
-          const part = Math.min(1, (time - grain.delay) / 0.55);
+        for (const flake of flakes) {
+          const part = Math.min(1, (time - flake.delay) / 0.46);
           if (part <= 0) continue;
-          const eased = 1 - (1 - part) ** 3;
-          const arc = Math.sin(eased * Math.PI);
-          const x = grain.fromX + (grain.toX - grain.fromX) * eased;
-          const y = grain.fromY + (grain.toY - grain.fromY) * eased;
-          const size = part === 1 ? step : 1.5 + eased ** 4 * (step - 1.5);
-          pen.fillStyle = eased > 0.93 ? grain.color : grain.sand;
-          pen.fillRect(x + arc * grain.drift, y - arc * grain.lift, size, size);
+          if (part === 1) {
+            const thawed = time - flake.delay > 0.54;
+            pen.fillStyle = thawed ? flake.color : flake.frost;
+            pen.fillRect(flake.toX, flake.toY, step, step);
+            continue;
+          }
+          const eased = part * part * (3 - 2 * part);
+          const wave = Math.sin(part * Math.PI * 2 * flake.turns) * (1 - eased);
+          const x = flake.fromX + (flake.toX - flake.fromX) * eased;
+          const y = flake.fromY + (flake.toY - flake.fromY) * part ** 1.4;
+          const size = flake.size + (step - flake.size) * eased ** 3;
+          pen.drawImage(
+            picture,
+            x + wave * flake.sway - size / 2,
+            y - size / 2,
+            size,
+            size,
+          );
         }
         frame = requestAnimationFrame(draw);
       }

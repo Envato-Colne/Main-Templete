@@ -7,6 +7,7 @@
     "description": "Ready website templates for the Saudi market, Arabic first with an English version. Pick one and we set it up for you."
   },
   "nav": {
+    "home": "Home",
     "sectors": "Fields",
     "templates": "Templates",
     "services": "Services",
@@ -17,8 +18,9 @@
     "otherLang": "العربية"
   },
   "hero": {
-    "title": "A ready website for your business, Arabic from the first line",
-    "text": "Type your business name and see it on a website before you decide. Then we set it up in Arabic and English.",
+    "titleTop": "Your website is ready.",
+    "titleBottom": "Arabic from the first line.",
+    "lead": "Website templates designed for schools, hospitals and companies in Saudi Arabia. Pick one and we set it up with your name and identity.",
     "question": "Pick your field",
     "whatsapp": "Message us on WhatsApp",
     "all": "Browse all templates",

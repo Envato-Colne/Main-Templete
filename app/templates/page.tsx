@@ -13,8 +13,11 @@ export default function TemplatesPage() {
   const t = useTranslations("templates");
 
   return (
-    <section className="min-h-[80vh] border-b border-white/10 bg-navy text-white">
-      <div className="container-page py-10">
+    <section
+      data-dark
+      className="min-h-[80vh] border-b border-white/10 bg-navy text-white"
+    >
+      <div className="container-page pb-10 pt-28">
         <h1 className="sr-only">{t("title")}</h1>
         <Suspense>
           <TemplatesBrowser />

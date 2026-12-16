@@ -19,7 +19,7 @@ export default function LanguageSwitch() {
       type="button"
       onClick={change}
       lang={other}
-      className="p-2 font-medium text-muted hover:text-primary"
+      className="p-2 font-medium hover:underline hover:underline-offset-4"
     >
       {t("otherLang")}
     </button>

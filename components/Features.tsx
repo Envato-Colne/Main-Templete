@@ -8,9 +8,11 @@ export default function Features() {
   const t = useTranslations("features");
   const items = t.raw("items") as Item[];
   return (
-    <section className="bg-navy text-white">
+    <section data-dark className="bg-navy text-white">
       <div className="container-page pb-56 pt-20 lg:pt-28">
-        <h2 className="mx-auto max-w-2xl text-center text-3xl font-bold leading-[1.5] sm:text-[2.6rem] sm:leading-[1.45]">{t("title")}</h2>
+        <h2 className="mx-auto max-w-2xl text-center text-3xl font-bold leading-[1.5] sm:text-[2.6rem] sm:leading-[1.45]">
+          {t("title")}
+        </h2>
         <div className="mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <div key={item.title} className="flex gap-5">

@@ -54,8 +54,8 @@ export default async function TemplatePage({
     .join(" + ");
 
   return (
-    <div className="border-b border-white/10 bg-navy text-white">
-      <div className="container-page py-8 lg:py-10">
+    <div data-dark className="border-b border-white/10 bg-navy text-white">
+      <div className="container-page pb-8 pt-28 lg:pb-10">
         <Link
           href="/templates"
           className="inline-flex items-center gap-3 font-medium hover:text-[#b9c6ff]"

@@ -1,4 +1,3 @@
-// شبكة نقط للزينة
 export default function Dots({ className = "" }: { className?: string }) {
   return (
     <span

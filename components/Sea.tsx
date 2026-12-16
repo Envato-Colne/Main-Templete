@@ -127,8 +127,11 @@ export default function Sea() {
   };
 
   return (
-    <section className="relative h-[calc(100svh-81px)] min-h-[620px] overflow-hidden bg-[linear-gradient(#090e34,#1b2870)] text-white">
-      <div className="container-page pt-12 text-center lg:pt-16">
+    <section
+      data-dark
+      className="relative h-svh min-h-[660px] overflow-hidden bg-[linear-gradient(#090e34,#1b2870)] text-white"
+    >
+      <div className="container-page pt-28 text-center lg:pt-32">
         <h1 className="text-3xl font-bold leading-[1.4] sm:text-5xl">
           {t("title")}
         </h1>

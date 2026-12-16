@@ -4,10 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useRef, useState, type CSSProperties } from "react";
-import Dots from "./Dots";
-import Dunes from "./Dunes";
+import Cave from "./Cave";
 import NameSite from "./NameSite";
-import Sand from "./Sand";
+import Snow from "./Snow";
 import { activities, type ActivityId } from "@/data/preview";
 import { whatsappLink } from "@/data/site";
 import { templates } from "@/data/templates";
@@ -25,26 +24,32 @@ export default function Hero() {
   const named = Boolean(typed || picked);
   const shownName = typed || t("hero.nameDefault");
   const scene = named ? activity : "start";
-  const duration = named ? 1300 : 2200;
+  const duration = named ? 1500 : 2600;
   const activityName = t(`categories.${activity}.single`);
-  const delay = { "--sand-delay": `${duration}ms` } as CSSProperties;
+  const delay = { "--snow-delay": `${duration}ms` } as CSSProperties;
 
   return (
-    <section className="relative overflow-hidden bg-navy text-white">
-      <Dunes />
-      <div className="container-page relative grid gap-x-16 gap-y-9 py-12 lg:grid-cols-2 lg:grid-rows-[1fr_auto_1fr] lg:py-20">
-        <div className="lg:row-start-1 lg:self-end">
-          <h1 className="max-w-2xl text-[2.1rem] font-bold leading-[1.45] sm:text-5xl sm:leading-[1.4]">
-            {t("hero.title")}
+    <section
+      data-dark
+      id="hero"
+      className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-navy text-white"
+    >
+      <Cave />
+      <div className="container-page relative grid gap-x-14 gap-y-8 pb-10 pt-64 lg:grid-cols-[1fr_minmax(0,540px)] lg:grid-rows-[1fr_auto] lg:pb-12 lg:pt-60">
+        <div className="lg:self-end">
+          <h1 className="text-[clamp(2.5rem,5.6vw,5rem)] font-medium leading-[1.25] ltr:text-[clamp(2.2rem,4vw,3.7rem)] ltr:leading-[1.15]">
+            <span className="block">{t("hero.titleTop")}</span>
+            <span className="block font-script text-[1.12em] font-normal leading-[1.35] ltr:italic ltr:leading-[1.1]">
+              {t("hero.titleBottom")}
+            </span>
           </h1>
-          <p className="mt-4 max-w-lg text-lg leading-8 text-[#d3d9f2]">
-            {t("hero.text")}
+          <p className="mt-3 max-w-lg text-lg leading-8 text-[#dbe3fb]">
+            {t("hero.lead")}
           </p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[620px] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:me-0 lg:self-center">
-          <Dots className="-bottom-8 -start-8 h-[110px] w-[110px] !text-[#93a7ff]" />
-          <div key={scene} style={delay} className="sand-reveal relative">
+        <div className="mx-auto w-full max-w-[540px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-end">
+          <div key={scene} style={delay} className="snow-reveal">
             <div
               ref={screen}
               role="img"
@@ -53,7 +58,7 @@ export default function Hero() {
                   ? t("hero.screen", { name: shownName })
                   : t(`items.${template.slug}.name`)
               }
-              className="relative aspect-[16/10] overflow-hidden rounded-lg rounded-ss-[24px] sm:rounded-ss-[56px]"
+              className="relative aspect-[16/10] overflow-hidden rounded-xl"
             >
               {named ? (
                 <NameSite name={shownName} activity={activity} />
@@ -62,14 +67,13 @@ export default function Hero() {
                   src={template.images[0]}
                   alt=""
                   fill
-                  preload
-                  sizes="(min-width: 1024px) 620px, 100vw"
+                  sizes="(min-width: 1024px) 540px, 100vw"
                   className="object-cover object-top"
                 />
               )}
             </div>
 
-            <div className="card relative mt-3 flex items-center justify-between gap-4 px-5 py-4 text-ink sm:px-6">
+            <div className="mt-3 flex items-center justify-between gap-4 rounded-xl bg-white px-5 py-3.5 text-ink">
               <span>
                 <span className="block font-title font-semibold">
                   {named ? t("hero.concept") : t(`items.${template.slug}.name`)}
@@ -106,7 +110,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="lg:row-start-2">
+        <div>
           <label htmlFor="business-name" className="font-semibold">
             {t("hero.nameLabel")}
           </label>
@@ -117,13 +121,12 @@ export default function Hero() {
             maxLength={32}
             autoComplete="organization"
             placeholder={t("hero.namePlaceholder")}
-            className="mt-3 block h-14 w-full max-w-lg rounded-lg bg-white px-5 text-lg font-medium text-ink placeholder:font-normal placeholder:text-muted"
+            className="mt-2.5 block h-14 w-full max-w-lg rounded-2xl bg-white px-5 text-lg font-medium text-ink placeholder:font-normal placeholder:text-muted"
           />
-
           <div
             role="group"
             aria-label={t("hero.question")}
-            className="mt-4 flex max-w-lg flex-wrap gap-2"
+            className="mt-3.5 flex flex-wrap gap-2"
           >
             {activities.map((id) => (
               <button
@@ -134,23 +137,22 @@ export default function Hero() {
                 className={`rounded-full border px-4 py-2 font-medium transition-colors ${
                   named && activity === id
                     ? "border-white bg-white text-ink"
-                    : "border-white/35 hover:border-white"
+                    : "border-white/40 bg-navy/40 hover:border-white"
                 }`}
               >
                 {t(`categories.${id}.single`)}
               </button>
             ))}
           </div>
-
           <Link
             href="/templates"
-            className="mt-7 inline-block font-semibold underline underline-offset-8 hover:text-[#b9c6ff]"
+            className="mt-5 inline-block font-semibold underline underline-offset-8 hover:text-[#93b4ff]"
           >
             {t("hero.all")}
           </Link>
         </div>
       </div>
-      <Sand scene={scene} screen={screen} duration={duration} />
+      <Snow scene={scene} screen={screen} duration={duration} />
     </section>
   );
 }

@@ -11,6 +11,7 @@
 
   --font-sans: "IBM Plex Sans Arabic", sans-serif;
   --font-title: "Alexandria Variable", sans-serif;
+  --font-script: "Instrument Serif", "Aref Ruqaa", serif;
 }
 
 html {
@@ -41,7 +42,7 @@ button {
 
 .container-page {
   width: 100%;
-  max-width: 1320px;
+  max-width: 85%;
   margin-inline: auto;
   padding-inline: 20px;
 }
@@ -53,7 +54,9 @@ button {
   border-radius: 999px;
   padding: 13px 28px;
   font-weight: 600;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
 }
 
 /* زرار أكبر بزوايا خفيفة زي بتاع الهيرو */
@@ -86,11 +89,11 @@ button {
   box-shadow: 0 10px 40px rgb(68 100 240 / 0.09);
 }
 
-.sand-reveal {
-  animation: sand-reveal 0.6s ease-out var(--sand-delay) backwards;
+.snow-reveal {
+  animation: snow-reveal 0.6s ease-out var(--snow-delay) backwards;
 }
 
-@keyframes sand-reveal {
+@keyframes snow-reveal {
   from {
     opacity: 0;
   }
@@ -100,7 +103,8 @@ button {
   html {
     scroll-behavior: auto;
   }
-  .sand-reveal {
+
+  .snow-reveal {
     animation: none;
   }
 }

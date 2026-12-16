@@ -7,6 +7,8 @@ import "@fontsource-variable/alexandria";
 import "@fontsource/ibm-plex-sans-arabic/400.css";
 import "@fontsource/ibm-plex-sans-arabic/500.css";
 import "@fontsource/ibm-plex-sans-arabic/600.css";
+import "@fontsource/aref-ruqaa/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
