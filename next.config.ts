@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  // العربي هو الأساس: الصفحة الرئيسية بتفتح على /ar
+  async redirects() {
+    return [{ source: "/", destination: "/ar", permanent: false }];
+  },
   turbopack: {
     rules: {
       "*.css": {
