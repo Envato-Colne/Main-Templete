@@ -1,15 +1,13 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+// next-intl بتقرأ إعداداتها من i18n/request.ts
+const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  // العربي هو الأساس: الصفحة الرئيسية بتفتح على /ar
-  async redirects() {
-    return [{ source: "/", destination: "/ar", permanent: false }];
   },
   turbopack: {
     rules: {
@@ -21,4 +19,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

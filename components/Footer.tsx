@@ -1,38 +1,41 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import Logo from "./Logo";
+import { site } from "@/data/site";
 import { categories } from "@/data/templates";
-import { text } from "@/data/text";
-import { site, type Lang } from "@/data/site";
 
-export default function Footer({ lang }: { lang: Lang }) {
-  const t = text[lang];
+export default function Footer() {
+  const t = useTranslations();
   const links = [
-    { href: `/${lang}/templates`, label: t.nav.templates },
-    { href: `/${lang}#services`, label: t.nav.services },
-    { href: `/${lang}#faq`, label: t.nav.faq },
-    { href: `/${lang}#contact`, label: t.nav.contact },
+    { href: "/templates", label: t("nav.templates") },
+    { href: "/#services", label: t("nav.services") },
+    { href: "/#faq", label: t("nav.faq") },
+    { href: "/#contact", label: t("nav.contact") },
   ];
 
   return (
     <footer className="bg-navy text-[#b4c0e0]">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-[2fr_1fr_1fr]">
+      <div className="container-page grid gap-10 py-16 sm:grid-cols-[2fr_1fr_1fr] lg:py-24">
         <div>
           <div className="text-white">
-            <Logo lang={lang} />
+            <Logo />
           </div>
-          <p className="mt-4 max-w-xs leading-7">{t.footer.text}</p>
+          <p className="mt-8 font-title text-4xl font-bold text-white">{t("footer.talk")}</p>
+          <p className="mt-4 max-w-xs leading-7">{t("footer.text")}</p>
           {site.email && <a href={`mailto:${site.email}`} className="mt-3 inline-block hover:text-white">{site.email}</a>}
         </div>
         <div>
-          <h2 className="font-semibold text-white">{t.footer.activities}</h2>
+          <h2 className="font-semibold text-white">{t("footer.activities")}</h2>
           <ul className="mt-4 space-y-3">
-            {categories.map((category) => (
-              <li key={category.id}>{category.label[lang]}</li>
+            {categories.map((id) => (
+              <li key={id}>
+                <Link href={`/templates?activity=${id}`} className="hover:text-white">{t(`categories.${id}.label`)}</Link>
+              </li>
             ))}
           </ul>
         </div>
         <div>
-          <h2 className="font-semibold text-white">{t.footer.links}</h2>
+          <h2 className="font-semibold text-white">{t("footer.links")}</h2>
           <ul className="mt-4 space-y-3">
             {links.map((link) => (
               <li key={link.href}>
@@ -43,7 +46,7 @@ export default function Footer({ lang }: { lang: Lang }) {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="container-page py-6 text-sm">{site.name[lang]}. {t.footer.rights}.</p>
+        <p className="container-page py-6 text-sm">{t("site.name")}. {t("footer.rights")}.</p>
       </div>
     </footer>
   );

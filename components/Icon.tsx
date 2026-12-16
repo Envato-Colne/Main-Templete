@@ -8,7 +8,9 @@ const paths: Record<string, string> = {
   check: "M5 12.5l4.5 4.5L19 7.5",
   menu: "M4 7h16M4 12h16M4 17h16",
   close: "M6 6l12 12M18 6L6 18",
-  plus: "M12 5v14M5 12h14",
+  down: "M6 9l6 6 6-6",
+  eye: "M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
 };
 
 export default function Icon({ name, className = "size-6" }: { name: string; className?: string }) {

@@ -1,22 +1,23 @@
-import Icon from "./Icon";
-import { text } from "@/data/text";
-import type { Lang } from "@/data/site";
+import { useTranslations } from "next-intl";
+import SectionTitle from "./SectionTitle";
 
-export default function Faq({ lang }: { lang: Lang }) {
-  const t = text[lang].faq;
+type Item = { q: string; a: string };
+
+export default function Faq() {
+  const t = useTranslations("faq");
+  const items = t.raw("items") as Item[];
   return (
-    <section id="faq" className="container-page grid gap-10 pb-20 lg:grid-cols-[1fr_1.4fr] lg:pb-28">
-      <h2 className="text-3xl font-bold leading-[1.5] sm:text-4xl sm:leading-[1.5]">{t.title}</h2>
-      <div className="divide-y divide-line border-y border-line">
-        {t.items.map((item) => (
-          <details key={item.q} className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
-              {item.q}
-              <Icon name="plus" className="size-5 shrink-0 text-primary transition-transform group-open:rotate-45" />
-            </summary>
-            <p className="max-w-2xl pb-6 leading-8 text-muted">{item.a}</p>
-          </details>
-        ))}
+    <section id="faq" className="bg-soft">
+      <div className="container-page py-20 lg:py-28">
+        <SectionTitle center label={t("label")} title={t("title")} />
+        <div className="mt-14 grid gap-8 md:grid-cols-2">
+          {items.map((item) => (
+            <div key={item.q} className="card p-8 lg:p-10">
+              <h3 className="text-lg font-semibold leading-8">{item.q}</h3>
+              <p className="mt-3 leading-8 text-muted">{item.a}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

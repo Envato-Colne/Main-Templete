@@ -1,19 +1,27 @@
+import Image from "next/image";
 import Link from "next/link";
-import MiniSite from "./MiniSite";
-import { getCategory, type Template } from "@/data/templates";
-import type { Lang } from "@/data/site";
+import { useTranslations } from "next-intl";
+import { Template } from "@/interface";
 
-export default function TemplateCard({ template, lang }: { template: Template; lang: Lang }) {
+export default function TemplateCard({ template }: { template: Template }) {
+  const item = useTranslations(`items.${template.slug}`);
+
   return (
-    <Link href={`/${lang}/templates/${template.slug}`} className="group block">
-      <div className="overflow-hidden rounded-xl border border-line transition-colors group-hover:border-primary">
-        <MiniSite template={template} lang={lang} />
+    <Link
+      href={`/templates/${template.slug}`}
+      className="group relative block aspect-[16/10] overflow-hidden rounded-xl text-white"
+    >
+      <Image
+        src={template.images[0]}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
+        className="object-cover object-top"
+      />
+      <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/85 via-black/10 to-transparent p-4 transition-opacity duration-200 group-focus-visible:opacity-100 group-hover:opacity-100 pointer-fine:opacity-0">
+        <h3 className="truncate text-lg font-semibold">{item("name")}</h3>
+        <p className="truncate text-sm text-white/85">{item("headline")}</p>
       </div>
-      <div className="mt-4 flex items-baseline justify-between gap-4">
-        <h3 className="text-lg font-semibold group-hover:text-primary">{template.name[lang]}</h3>
-        <span className="text-sm text-muted">{getCategory(template.category).label[lang]}</span>
-      </div>
-      <p className="mt-1.5 leading-7 text-muted">{template.description[lang]}</p>
     </Link>
   );
 }

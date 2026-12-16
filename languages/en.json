@@ -1,0 +1,415 @@
+{
+  "site": {
+    "name": "Wajha"
+  },
+  "meta": {
+    "title": "Arabic-first website templates for companies, schools and hospitals",
+    "description": "Ready website templates for the Saudi market, Arabic first with an English version. Pick one and we set it up for you."
+  },
+  "nav": {
+    "sectors": "Fields",
+    "templates": "Templates",
+    "services": "Services",
+    "steps": "How it works",
+    "faq": "FAQ",
+    "contact": "Contact us",
+    "menu": "Menu",
+    "otherLang": "العربية"
+  },
+  "hero": {
+    "title": "A ready website for your business, Arabic from the first line",
+    "text": "Pick a template designed for your field. We set it up with your name and content, in Arabic and English.",
+    "question": "Pick your field",
+    "whatsapp": "Message us on WhatsApp",
+    "all": "Browse all templates",
+    "view": "See template"
+  },
+  "about": {
+    "label": "About us",
+    "title": "Arabic by design, not by translation",
+    "text": "We design and build websites for businesses in Saudi Arabia. We start from the Arabic reader: direction, type and order of information. The English version is then built on the same base.",
+    "connectTitle": "Talk to us",
+    "connectText": "Have a question about a template, or not sure what suits your field? Write to us and we will help you choose."
+  },
+  "sectors": {
+    "label": "Fields",
+    "title": "Every field gets a site that knows its visitors",
+    "text": "Parents look for admissions, patients for appointments, clients for past work. So each field has templates of its own.",
+    "all": "All templates",
+    "otherTitle": "Another field?",
+    "otherText": "Tell us what you need and we will build a site that fits."
+  },
+  "templates": {
+    "label": "Template gallery",
+    "title": "Templates designed for your field",
+    "text": "Each one is built around what visitors in that field come looking for.",
+    "all": "All",
+    "more": "See all templates",
+    "details": "View details"
+  },
+  "services": {
+    "label": "What we do",
+    "title": "We build your website from a template or from an idea",
+    "explore": "Browse templates",
+    "start": "Get started",
+    "items": [
+      {
+        "title": "Ready template",
+        "text": "You pick the template. We add your logo, colours and content."
+      },
+      {
+        "title": "Customised template",
+        "text": "We add the pages or sections your field needs."
+      },
+      {
+        "title": "Built from scratch",
+        "text": "When a template is not enough, we design and build a site or system for you."
+      }
+    ]
+  },
+  "features": {
+    "title": "What comes with every template",
+    "items": [
+      {
+        "icon": "type",
+        "title": "Arabic at its core",
+        "text": "Direction, fonts and spacing are set for Arabic, not translated from a foreign theme."
+      },
+      {
+        "icon": "globe",
+        "title": "English version",
+        "text": "Visitors can switch language from any page."
+      },
+      {
+        "icon": "phone",
+        "title": "Works on phones",
+        "text": "Every page is designed for phone screens as well as computers."
+      },
+      {
+        "icon": "chat",
+        "title": "WhatsApp contact",
+        "text": "A clear button takes visitors straight to your chat."
+      },
+      {
+        "icon": "brush",
+        "title": "Your identity",
+        "text": "Your logo, colours and photos on every page."
+      },
+      {
+        "icon": "search",
+        "title": "Ready for search engines",
+        "text": "Proper titles and descriptions for each page in both languages."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Whose website are we building today?",
+    "placeholder": "Your business name",
+    "button": "Start on WhatsApp",
+    "message": "Hello, I would like a website for my business:"
+  },
+  "steps": {
+    "label": "How it works",
+    "title": "Three steps to launch",
+    "items": [
+      {
+        "title": "Pick a template",
+        "text": "Browse the templates for your field and send us the name of the one you like."
+      },
+      {
+        "title": "Send your content",
+        "text": "Logo, text and photos. If something is missing, we agree on how to fill the gap."
+      },
+      {
+        "title": "Review and launch",
+        "text": "You review the site yourself, then we publish it on your domain."
+      }
+    ]
+  },
+  "faq": {
+    "label": "FAQ",
+    "title": "Questions we often get",
+    "items": [
+      {
+        "q": "Can I change the colours and fonts?",
+        "a": "Yes. We match the template to your identity before handover."
+      },
+      {
+        "q": "Do I have to have an English version?",
+        "a": "No. Arabic is the base. You can turn English on or keep the site Arabic only."
+      },
+      {
+        "q": "There is no template for my field. What now?",
+        "a": "Tell us what you do. We may adapt a close template or design a site for you."
+      },
+      {
+        "q": "How much is a template?",
+        "a": "It depends on the template and the changes you need. Send us its name and we will reply with a quote."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contact us",
+    "title": "Tell us about your business",
+    "text": "Fill this in and we will open a WhatsApp chat with your message ready to send.",
+    "name": "Business name",
+    "activity": "Field",
+    "other": "Something else",
+    "message": "What do you need on your site?",
+    "send": "Continue to WhatsApp",
+    "greeting": "Hello, I would like a website for my business."
+  },
+  "details": {
+    "back": "All templates",
+    "order": "Order this template",
+    "demo": "Live preview",
+    "pages": "Pages included",
+    "features": "Made for this field",
+    "preview": "Preview language",
+    "related": "Other templates",
+    "orderMessage": "Hello, I would like to order the template",
+    "siteLang": "Template language",
+    "arabic": "Arabic",
+    "english": "English",
+    "responsive": "Works on phones",
+    "image": "Image"
+  },
+  "footer": {
+    "talk": "Let's talk!",
+    "text": "Arabic-first templates and websites for businesses in Saudi Arabia.",
+    "activities": "Fields",
+    "links": "Links",
+    "rights": "All rights reserved"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "text": "The link may have changed. All templates are on one page."
+  },
+  "categories": {
+    "school": {
+      "label": "Schools",
+      "single": "School",
+      "about": "Private schools and school complexes, from admissions to event news.",
+      "menu": [
+        "Stages",
+        "Admissions",
+        "Activities"
+      ],
+      "pages": [
+        "Home",
+        "About the school",
+        "School stages",
+        "Admissions",
+        "News and activities",
+        "Contact"
+      ],
+      "features": [
+        "New student registration form",
+        "A page for every stage",
+        "School year calendar",
+        "Event photo gallery"
+      ]
+    },
+    "nursery": {
+      "label": "Nurseries",
+      "single": "Nursery",
+      "about": "Nurseries and kindergartens. Reassure parents and invite them to visit.",
+      "menu": [
+        "Our day",
+        "Programs",
+        "Enrol"
+      ],
+      "pages": [
+        "Home",
+        "About the nursery",
+        "Programs and ages",
+        "A child's day",
+        "Gallery",
+        "Enrolment"
+      ],
+      "features": [
+        "Book a nursery visit",
+        "Programs listed by age",
+        "Daily schedule and meals",
+        "Parents' questions"
+      ]
+    },
+    "hospital": {
+      "label": "Hospitals and clinics",
+      "single": "Hospital",
+      "about": "Hospitals, clinics and medical centres, with clear appointment requests.",
+      "menu": [
+        "Clinics",
+        "Doctors",
+        "Booking"
+      ],
+      "pages": [
+        "Home",
+        "Clinics",
+        "Doctors",
+        "Book a visit",
+        "Accepted insurance",
+        "Branches and contact"
+      ],
+      "features": [
+        "Appointment request form",
+        "A page for every doctor",
+        "Insurance company list",
+        "Quick emergency call button"
+      ]
+    },
+    "company": {
+      "label": "Companies",
+      "single": "Company",
+      "about": "Contractors, consultants and professional offices. Show work and receive quote requests.",
+      "menu": [
+        "Services",
+        "Work",
+        "About"
+      ],
+      "pages": [
+        "Home",
+        "About",
+        "Services",
+        "Work",
+        "Careers",
+        "Contact"
+      ],
+      "features": [
+        "Quote request form",
+        "A detail page per project",
+        "Downloadable company profile",
+        "Job application form"
+      ]
+    },
+    "store": {
+      "label": "Online stores",
+      "single": "Online store",
+      "about": "Multi-category stores, from browsing products to cart and checkout."
+    },
+    "app": {
+      "label": "Web apps",
+      "single": "Web app",
+      "about": "Systems with user accounts and screens for daily work."
+    },
+    "media": {
+      "label": "Movies and entertainment",
+      "single": "Entertainment platform",
+      "about": "Platforms to browse and search movies and TV shows."
+    }
+  },
+  "items": {
+    "vendora": {
+      "name": "Vendora",
+      "headline": "Multi-category online store",
+      "description": "A full store for fashion and electronics: browse and filter, cart, wishlist and product comparison, then pay by cash or card.",
+      "pages": [
+        "Home",
+        "Products",
+        "Product details",
+        "Categories and brands",
+        "Cart and checkout",
+        "Customer account and orders"
+      ],
+      "features": [
+        "Filter by category, brand and price",
+        "Cart drawer with a free shipping bar",
+        "Compare up to 4 products",
+        "Cash on delivery or Stripe"
+      ]
+    },
+    "cinaflix": {
+      "name": "CinaFlix",
+      "headline": "Movie and TV discovery platform",
+      "description": "Visitors browse what is trending, filter by genre and open any title to watch its trailer and see the cast.",
+      "pages": [
+        "Home",
+        "Movies",
+        "TV shows",
+        "Title details",
+        "Actor page",
+        "Profile"
+      ],
+      "features": [
+        "One search for movies and TV shows",
+        "Combine several genres",
+        "YouTube trailers",
+        "Login and password recovery"
+      ]
+    },
+    "taskflow": {
+      "name": "Taskflow",
+      "headline": "Task management app",
+      "description": "Users log in and manage their tasks: add, edit and delete, with a full list that can be sorted and paged.",
+      "pages": [
+        "My tasks",
+        "All tasks",
+        "Log in",
+        "Create account"
+      ],
+      "features": [
+        "A separate account per user",
+        "Add and edit in pop-up windows",
+        "Sorting and pagination",
+        "Instant success and error messages"
+      ]
+    },
+    "manar": {
+      "name": "Manar",
+      "headline": "Learning that builds tomorrow",
+      "description": "For private schools. Admissions and school stages are in front of parents from the first screen."
+    },
+    "nabd": {
+      "name": "Nabd",
+      "headline": "Care your family can trust",
+      "description": "For multi-clinic hospitals. Patients find the right doctor, then request an appointment."
+    },
+    "baraem": {
+      "name": "Baraem",
+      "headline": "First steps, happy start",
+      "description": "Playful but calm. Shows a child's day and the programs for each age, and invites parents to visit."
+    },
+    "ofoq": {
+      "name": "Ofoq",
+      "headline": "We turn plans into projects",
+      "description": "For contracting and consulting firms. Puts past work first and makes quotes easy to request."
+    },
+    "shifa": {
+      "name": "Shifa",
+      "headline": "Your clinic, closer than you think",
+      "description": "A light template for a single clinic or small medical centre, with few pages and clear booking."
+    },
+    "rowad": {
+      "name": "Rowad",
+      "headline": "Where excellence begins",
+      "description": "For school complexes with several stages, with separate boys' and girls' sections."
+    },
+    "rukn": {
+      "name": "Rukn",
+      "headline": "Your partner in every decision",
+      "description": "A formal template for law firms, accountants and service companies."
+    },
+    "farasha": {
+      "name": "Farasha",
+      "headline": "We play, learn and grow",
+      "description": "A colourful template for kindergartens and child care centres, with a large photo gallery."
+    }
+  },
+  "search": {
+    "placeholder": "Search by template name or field",
+    "submit": "Search",
+    "clear": "Clear search",
+    "activity": "All fields",
+    "tech": "All technologies",
+    "demo": "Live preview only",
+    "sortDefault": "Sort: default",
+    "sortName": "Sort: name",
+    "activityLabel": "Field",
+    "techLabel": "Technology",
+    "sortLabel": "Sort",
+    "count": "{count, plural, =0 {No templates} one {# template} other {# templates}}",
+    "emptyTitle": "No template matches this",
+    "emptyText": "Try another word or remove the filters. If you still cannot find it, message us and we will build it.",
+    "reset": "Remove filters"
+  }
+}
