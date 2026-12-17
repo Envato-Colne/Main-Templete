@@ -20,6 +20,7 @@ uniform float time;
 uniform float walk;
 
 const vec2 arch = vec2(0.493, 0.515);
+const vec2 light = vec2(0.535, 0.53);
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -37,8 +38,8 @@ vec2 move(vec2 at) {
   vec2 result = at;
   for (int i = 0; i < 3; i++) {
     float near = texture2D(depth, result).r;
-    float zoom = 1.3 + walk * (0.1 + near * 0.62);
-    result = arch + (at - arch) / zoom + pointer * (near - 0.12) * 0.032;
+    float zoom = 1.3 + walk * (0.12 + near * 0.95) + near * 0.025 * sin(time * 0.17);
+    result = arch + (at - arch) / zoom + pointer * (near - 0.1) * 0.055;
   }
   return clamp(result, 0.002, 0.998);
 }
@@ -48,24 +49,32 @@ void main() {
   vec2 at = move(cover(p));
   vec3 color = texture2D(photo, at).rgb;
 
-  float glow = exp(-distance(at, arch) * 5.5);
-  color += vec3(0.16, 0.26, 0.4) * glow * (0.14 + 0.09 * sin(time * 0.7));
+  float far = 1.0 - texture2D(depth, at).r;
+  vec2 toLight = at - light;
+  float angle = atan(toLight.y, toLight.x);
+  float beams = hash(vec2(floor(angle * 26.0), 1.0)) * 0.6 + 0.4;
+  beams *= 0.6 + 0.4 * sin(angle * 9.0 + time * 0.25) * sin(angle * 5.0 - time * 0.18);
+  float reach = exp(-length(toLight * vec2(1.6, 1.0)) * 3.2);
+  color += vec3(0.45, 0.62, 0.85) * beams * reach * smoothstep(0.35, 0.9, far) * 0.32;
+  color = mix(color, vec3(0.2, 0.36, 0.6), far * far * 0.12);
+  color += vec3(0.16, 0.26, 0.4) * exp(-distance(at, light) * 6.0) * (0.12 + 0.08 * sin(time * 0.7));
 
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < 5; i++) {
     float layer = float(i);
-    float grid = 7.0 + layer * 7.0;
-    vec2 q = (p - 0.5) * vec2(size.x / size.y, 1.0) / (1.0 + walk * (0.5 - layer * 0.12));
-    q -= pointer * (0.05 - layer * 0.012);
+    float grid = 4.0 + layer * 5.5;
+    vec2 q = (p - 0.5) * vec2(size.x / size.y, 1.0) / (1.0 + walk * (0.9 - layer * 0.16));
+    q -= pointer * (0.09 - layer * 0.019);
     q *= grid;
-    q.y += time * (0.85 - layer * 0.08);
-    q.x += sin(time * 0.5 + q.y * 0.6 + layer * 2.0) * 0.35 + time * 0.12;
+    q.y += time * (1.1 - layer * 0.17);
+    q.x += sin(time * 0.5 + q.y * 0.6 + layer * 2.0) * 0.35 + time * (0.18 - layer * 0.025);
     vec2 cell = floor(q);
-    vec2 spot = fract(q) - 0.25 - 0.5 * vec2(hash(cell), hash(cell + 7.3));
-    float big = 0.035 + 0.05 * hash(cell + 2.1);
+    vec2 spot = fract(q) - 0.25 - 0.5 * vec2(hash(cell + layer), hash(cell + 7.3));
+    float big = (0.035 + 0.05 * hash(cell + 2.1)) * (1.0 + (4.0 - layer) * 0.08);
+    float soft = mix(0.05, 0.75, max(0.0, 1.0 - layer * 0.6));
     color += vec3(0.82, 0.91, 1.0)
-      * smoothstep(big, big * 0.25, length(spot))
-      * step(0.5, hash(cell + 4.4))
-      * (0.75 - layer * 0.17);
+      * smoothstep(big, big * soft, length(spot))
+      * step(0.5 + layer * 0.04, hash(cell + 4.4))
+      * mix(0.42, 0.85, smoothstep(0.0, 2.0, layer)) * (1.0 - layer * 0.11);
   }
 
   gl_FragColor = vec4(color, 1.0);
@@ -180,7 +189,7 @@ export default function Cave() {
         const seconds = (now - startedAt) / 1000;
         const opening = 1 - (1 - Math.min(1, seconds / 4)) ** 3;
         const scrolled = Math.min(1, window.scrollY / canvas.clientHeight);
-        const goal = opening * 0.18 + scrolled * 0.9;
+        const goal = opening * 0.22 + scrolled * 1.1;
         walk += (goal - walk) * 0.1;
         x += (targetX + Math.sin(seconds * 0.25) * 0.35 - x) * 0.05;
         y += (targetY + Math.cos(seconds * 0.2) * 0.25 - y) * 0.05;
