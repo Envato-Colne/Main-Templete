@@ -33,6 +33,54 @@
     "order": "Order this website",
     "orderMessage": "Hello, I would like a website for my business: {name} ({activity})"
   },
+  "slides": {
+    "label": "First screen slides",
+    "go": "Slide {number}",
+    "word": "Wajha",
+    "tree": {
+      "badge": "Arabic first",
+      "top": "Saudi roots,",
+      "bottom": "world-class design",
+      "lead": "Templates for schools, nurseries, hospitals, companies and stores, written right to left in Arabic."
+    },
+    "screen": {
+      "badge": "Ready in days",
+      "top": "One screen",
+      "bottom": "that tells your story",
+      "lead": "Pick a template. We add your name, logo and colours, then publish it on your domain."
+    },
+    "cube": {
+      "top": "Everything your site needs",
+      "bottom": "in one Wajha",
+      "lead": "We build our templates with modern tools, so they stay fast, secure and easy to grow."
+    },
+    "tech": [
+      {
+        "name": "Next.js",
+        "text": "Fast pages and better Google reach"
+      },
+      {
+        "name": "React",
+        "text": "Smooth, interactive screens"
+      },
+      {
+        "name": "TypeScript",
+        "text": "Safer code, fewer bugs"
+      },
+      {
+        "name": "Tailwind CSS",
+        "text": "Design that fits every screen"
+      },
+      {
+        "name": "next-intl",
+        "text": "Arabic and English in one site"
+      },
+      {
+        "name": "WebGL",
+        "text": "Motion and 3D experiences"
+      }
+    ]
+  },
   "about": {
     "label": "About us",
     "title": "Arabic by design, not by translation",
@@ -205,11 +253,7 @@
       "label": "Schools",
       "single": "School",
       "about": "Private schools and school complexes, from admissions to event news.",
-      "menu": [
-        "Stages",
-        "Admissions",
-        "Activities"
-      ],
+      "menu": ["Stages", "Admissions", "Activities"],
       "pages": [
         "Home",
         "About the school",
@@ -229,11 +273,7 @@
       "label": "Nurseries",
       "single": "Nursery",
       "about": "Nurseries and kindergartens. Reassure parents and invite them to visit.",
-      "menu": [
-        "Our day",
-        "Programs",
-        "Enrol"
-      ],
+      "menu": ["Our day", "Programs", "Enrol"],
       "pages": [
         "Home",
         "About the nursery",
@@ -253,11 +293,7 @@
       "label": "Hospitals and clinics",
       "single": "Hospital",
       "about": "Hospitals, clinics and medical centres, with clear appointment requests.",
-      "menu": [
-        "Clinics",
-        "Doctors",
-        "Booking"
-      ],
+      "menu": ["Clinics", "Doctors", "Booking"],
       "pages": [
         "Home",
         "Clinics",
@@ -277,19 +313,8 @@
       "label": "Companies",
       "single": "Company",
       "about": "Contractors, consultants and professional offices. Show work and receive quote requests.",
-      "menu": [
-        "Services",
-        "Work",
-        "About"
-      ],
-      "pages": [
-        "Home",
-        "About",
-        "Services",
-        "Work",
-        "Careers",
-        "Contact"
-      ],
+      "menu": ["Services", "Work", "About"],
+      "pages": ["Home", "About", "Services", "Work", "Careers", "Contact"],
       "features": [
         "Quote request form",
         "A detail page per project",
@@ -314,6 +339,72 @@
     }
   },
   "items": {
+    "manarah": {
+      "name": "Manarat Al-Ilm",
+      "headline": "Private boys’ school website, primary and intermediate",
+      "description": "An Arabic-first bilingual school website with a Saudi identity: stages, curriculum with interactive lessons and quizzes, staff, timetable and an admission form sent to the office.",
+      "pages": [
+        "Home",
+        "About",
+        "Academic stages",
+        "Curriculum and subject pages",
+        "Staff",
+        "Timetable",
+        "Activities and news",
+        "Admissions",
+        "Contact"
+      ],
+      "features": [
+        "Arabic first with a full English version",
+        "6 subjects with self-marking quizzes",
+        "Admission and contact forms with privacy consent",
+        "WordPress dashboard the client edits alone"
+      ]
+    },
+    "madar": {
+      "name": "Madar Academy",
+      "headline": "Private boys’ school website, primary and intermediate",
+      "description": "An Arabic-first bilingual school website with a Saudi identity: stages, curriculum with interactive lessons and quizzes, staff, timetable and an admission form sent to the office.",
+      "pages": [
+        "Home",
+        "About",
+        "Academic stages",
+        "Curriculum and subject pages",
+        "Staff",
+        "Timetable",
+        "Activities and news",
+        "Admissions",
+        "Contact"
+      ],
+      "features": [
+        "Arabic first with a full English version",
+        "6 subjects with self-marking quizzes",
+        "Admission and contact forms with privacy consent",
+        "WordPress dashboard the client edits alone"
+      ]
+    },
+    "MYKD": {
+      "name": "MYKD Gaming",
+      "headline": "Private boys’ school website, primary and intermediate",
+      "description": "An Arabic-first bilingual school website with a Saudi identity: stages, curriculum with interactive lessons and quizzes, staff, timetable and an admission form sent to the office.",
+      "pages": [
+        "Home",
+        "About",
+        "Academic stages",
+        "Curriculum and subject pages",
+        "Staff",
+        "Timetable",
+        "Activities and news",
+        "Admissions",
+        "Contact"
+      ],
+      "features": [
+        "Arabic first with a full English version",
+        "6 subjects with self-marking quizzes",
+        "Admission and contact forms with privacy consent",
+        "WordPress dashboard the client edits alone"
+      ]
+    },
     "vendora": {
       "name": "Vendora",
       "headline": "Multi-category online store",
@@ -356,12 +447,7 @@
       "name": "Taskflow",
       "headline": "Task management app",
       "description": "Users log in and manage their tasks: add, edit and delete, with a full list that can be sorted and paged.",
-      "pages": [
-        "My tasks",
-        "All tasks",
-        "Log in",
-        "Create account"
-      ],
+      "pages": ["My tasks", "All tasks", "Log in", "Create account"],
       "features": [
         "A separate account per user",
         "Add and edit in pop-up windows",
@@ -431,72 +517,32 @@
     "school": {
       "tagline": "Learning that builds tomorrow",
       "button": "Register a student",
-      "menu": [
-        "Stages",
-        "Admissions",
-        "Activities"
-      ],
-      "points": [
-        "Online admission",
-        "School calendar",
-        "School news"
-      ]
+      "menu": ["Stages", "Admissions", "Activities"],
+      "points": ["Online admission", "School calendar", "School news"]
     },
     "nursery": {
       "tagline": "First steps, happy start",
       "button": "Book a visit",
-      "menu": [
-        "Our day",
-        "Programs",
-        "Enrol"
-      ],
-      "points": [
-        "Every age group",
-        "Daily schedule",
-        "Photo gallery"
-      ]
+      "menu": ["Our day", "Programs", "Enrol"],
+      "points": ["Every age group", "Daily schedule", "Photo gallery"]
     },
     "hospital": {
       "tagline": "Care your family can trust",
       "button": "Book a visit",
-      "menu": [
-        "Clinics",
-        "Doctors",
-        "Booking"
-      ],
-      "points": [
-        "Appointments",
-        "Find a doctor",
-        "Insurance list"
-      ]
+      "menu": ["Clinics", "Doctors", "Booking"],
+      "points": ["Appointments", "Find a doctor", "Insurance list"]
     },
     "company": {
       "tagline": "We turn plans into projects",
       "button": "Request a quote",
-      "menu": [
-        "Services",
-        "Work",
-        "About"
-      ],
-      "points": [
-        "Quote requests",
-        "Our projects",
-        "Company profile"
-      ]
+      "menu": ["Services", "Work", "About"],
+      "points": ["Quote requests", "Our projects", "Company profile"]
     },
     "store": {
       "tagline": "Everything you need in one place",
       "button": "Shop now",
-      "menu": [
-        "Categories",
-        "Offers",
-        "Cart"
-      ],
-      "points": [
-        "Online payment",
-        "Order tracking",
-        "Home delivery"
-      ]
+      "menu": ["Categories", "Offers", "Cart"],
+      "points": ["Online payment", "Order tracking", "Home delivery"]
     }
   }
 }

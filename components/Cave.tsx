@@ -38,8 +38,8 @@ vec2 move(vec2 at) {
   vec2 result = at;
   for (int i = 0; i < 3; i++) {
     float near = texture2D(depth, result).r;
-    float zoom = 1.3 + walk * (0.12 + near * 0.95) + near * 0.025 * sin(time * 0.17);
-    result = arch + (at - arch) / zoom + pointer * (near - 0.1) * 0.055;
+    float zoom = 1.3 + walk * (0.1 + near * 0.62);
+    result = arch + (at - arch) / zoom + pointer * (near - 0.12) * 0.04;
   }
   return clamp(result, 0.002, 0.998);
 }
@@ -55,7 +55,7 @@ void main() {
   float beams = hash(vec2(floor(angle * 26.0), 1.0)) * 0.6 + 0.4;
   beams *= 0.6 + 0.4 * sin(angle * 9.0 + time * 0.25) * sin(angle * 5.0 - time * 0.18);
   float reach = exp(-length(toLight * vec2(1.6, 1.0)) * 3.2);
-  color += vec3(0.45, 0.62, 0.85) * beams * reach * smoothstep(0.35, 0.9, far) * 0.32;
+  color += vec3(0.45, 0.62, 0.85) * beams * reach * smoothstep(0.6, 0.95, far) * 0.14;
   color = mix(color, vec3(0.2, 0.36, 0.6), far * far * 0.12);
   color += vec3(0.16, 0.26, 0.4) * exp(-distance(at, light) * 6.0) * (0.12 + 0.08 * sin(time * 0.7));
 
@@ -152,8 +152,13 @@ function build(canvas: HTMLCanvasElement, images: HTMLImageElement[]) {
   };
 }
 
-export default function Cave() {
+export default function Cave({ active }: { active: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const activeRef = useRef(active);
+
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -189,11 +194,11 @@ export default function Cave() {
         const seconds = (now - startedAt) / 1000;
         const opening = 1 - (1 - Math.min(1, seconds / 4)) ** 3;
         const scrolled = Math.min(1, window.scrollY / canvas.clientHeight);
-        const goal = opening * 0.22 + scrolled * 1.1;
+        const goal = opening * 0.18 + scrolled * 0.9;
         walk += (goal - walk) * 0.1;
         x += (targetX + Math.sin(seconds * 0.25) * 0.35 - x) * 0.05;
         y += (targetY + Math.cos(seconds * 0.2) * 0.25 - y) * 0.05;
-        draw(seconds, x, y, walk);
+        if (activeRef.current) draw(seconds, x, y, walk);
         frame = requestAnimationFrame(loop);
       };
 
@@ -219,7 +224,7 @@ export default function Cave() {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-x-0 top-0 h-[480px] overflow-hidden lg:h-full"
+      className={`absolute inset-x-0 top-0 h-[480px] overflow-hidden transition-opacity duration-1000 lg:h-full ${active ? "" : "opacity-0"}`}
     >
       <Image
         src="/cave.webp"

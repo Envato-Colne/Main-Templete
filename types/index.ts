@@ -5,4 +5,6 @@ export type CategoryId =
   | "company"
   | "store"
   | "app"
-  | "media";
+  | "media"
+  | "academy"
+  | "game";

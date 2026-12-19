@@ -120,7 +120,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <LanguageSwitch />
+          {/* <LanguageSwitch /> */}
 
           <button
             type="button"

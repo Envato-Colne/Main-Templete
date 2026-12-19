@@ -1,0 +1,7 @@
+const http = require('http'), fs = require('fs'), { spawn } = require('child_process'); const sharp = require('D:/Projects/Vendora/node_modules/sharp'); const [, , name, w, h, aa, depth] = process.argv;
+const t0 = Date.now(); let ch; const end = m => { console.log(m, ((Date.now() - t0) / 1000).toFixed(1) + 's'); ch.kill(); s.close(); setTimeout(() => process.exit(), 300) };
+const s = http.createServer((q, r) => {
+    const u = new URL(q.url, 'http://x'); if (q.method === 'POST') { const b = []; q.on('data', d => b.push(d)); q.on('end', async () => { const d = Buffer.concat(b); r.end(); if (u.pathname === '/err') return end('ERR ' + d.toString().slice(0, 1500)); await sharp(d, { raw: { width: +u.searchParams.get('w'), height: +u.searchParams.get('h'), channels: 3 } }).png().toFile(name + '.png'); end('ok') }); return }
+    const f = u.pathname.slice(1); if (!['page.html', 'cave.frag'].includes(f)) { r.statusCode = 404; return r.end() } r.setHeader('Content-Type', f.endsWith('html') ? 'text/html' : 'text/plain'); r.end(fs.readFileSync(f))
+}).listen(5197, '127.0.0.1', () => { ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--user-data-dir=' + __dirname.replace(/\\/g, '/') + '/prof', '--remote-debugging-port=0', `http://127.0.0.1:5197/page.html?name=${name}&w=${w}&h=${h}&aa=${aa}${depth ? '&depth=1' : ''}`], { stdio: 'ignore' }) });
+setTimeout(() => end('timeout'), 3000000);
