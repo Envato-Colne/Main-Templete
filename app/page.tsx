@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Cta from "@/components/Cta";
@@ -11,11 +11,14 @@ import Sectors from "@/components/Sectors";
 import Services from "@/components/Services";
 import Steps from "@/components/Steps";
 import TemplateCard from "@/components/TemplateCard";
-import { templates } from "@/data/templates";
+import type { ApiProjectsResponse } from "./templates/_types/template.t";
 
-export default function HomePage() {
-  const t = useTranslations("templates");
-
+export default async function HomePage() {
+  const [t, data] = await Promise.all([
+    getTranslations("templates"),
+    fetch("https://cms-mauve-iota.vercel.app/api/projects"),
+  ]);
+  const projects: ApiProjectsResponse = await data.json();
   return (
     <>
       <Hero />
@@ -32,7 +35,7 @@ export default function HomePage() {
           </p>
           <SearchBar />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {templates.slice(0, 6).map((template) => (
+            {projects.data.slice(0, 6).map((template) => (
               <TemplateCard key={template.slug} template={template} />
             ))}
           </div>

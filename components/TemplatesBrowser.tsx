@@ -8,6 +8,7 @@ import SearchBar from "./SearchBar";
 import TemplateCard from "./TemplateCard";
 import { whatsappLink } from "@/data/site";
 import { categories, templates } from "@/data/templates";
+import { ProjectInterface } from "@/app/templates/_types/template.t";
 
 const techs = [...new Set(templates.flatMap((item) => item.tech ?? []))];
 
@@ -20,7 +21,7 @@ function normalize(text: string) {
     .replace(/ى/g, "ي");
 }
 
-export default function TemplatesBrowser() {
+export default function TemplatesBrowser({ projects }: { projects: ProjectInterface[] }) {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
@@ -44,8 +45,12 @@ export default function TemplatesBrowser() {
   }
 
   const words = normalize(query).split(/\s+/).filter(Boolean);
+  const translate = (key: string, fallback = "") =>
+    t.has(key) ? t(key) : fallback;
+  const projectName = (item: ProjectInterface) =>
+    translate(`items.${item.slug}.name`, item.project_name || item.slug);
 
-  const shown = templates.filter((item) => {
+  const shown = projects.filter((item) => {
     if (activity && item.category !== activity) return false;
     if (tech && !item.tech?.includes(tech)) return false;
     if (demo && !item.demo) return false;
@@ -53,11 +58,11 @@ export default function TemplatesBrowser() {
     const content = normalize(
       [
         item.slug,
-        t(`items.${item.slug}.name`),
-        t(`items.${item.slug}.headline`),
-        t(`items.${item.slug}.description`),
-        t(`categories.${item.category}.label`),
-        t(`categories.${item.category}.single`),
+        projectName(item),
+        translate(`items.${item.slug}.headline`),
+        translate(`items.${item.slug}.description`),
+        translate(`categories.${item.category}.label`, item.category),
+        translate(`categories.${item.category}.single`),
         ...(item.tech ?? []),
       ].join(" "),
     );
@@ -65,12 +70,7 @@ export default function TemplatesBrowser() {
   });
 
   if (sort === "name") {
-    shown.sort((a, b) =>
-      t(`items.${a.slug}.name`).localeCompare(
-        t(`items.${b.slug}.name`),
-        locale,
-      ),
-    );
+    shown.sort((a, b) => projectName(a).localeCompare(projectName(b), locale));
   }
 
   const hidden: Record<string, string> = {};
@@ -128,11 +128,10 @@ export default function TemplatesBrowser() {
               aria-label={select.label}
               value={select.value}
               onChange={(event) => change(select.name, event.target.value)}
-              className={`h-11 cursor-pointer appearance-none rounded-full pe-10 ps-5 font-medium ${
-                select.value
-                  ? "bg-white text-ink"
-                  : "bg-[#1c2350] text-white hover:bg-[#283069]"
-              }`}
+              className={`h-11 cursor-pointer appearance-none rounded-full pe-10 ps-5 font-medium ${select.value
+                ? "bg-white text-ink"
+                : "bg-[#1c2350] text-white hover:bg-[#283069]"
+                }`}
             >
               {select.options.map((option) => (
                 <option
@@ -140,6 +139,7 @@ export default function TemplatesBrowser() {
                   value={option.value}
                   className="bg-white text-ink"
                 >
+
                   {option.text}
                 </option>
               ))}
@@ -178,6 +178,7 @@ export default function TemplatesBrowser() {
           {shown.map((template) => (
             <TemplateCard key={template.slug} template={template} />
           ))}
+
         </div>
       ) : (
         <div className="py-24 text-center">
