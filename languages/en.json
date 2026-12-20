@@ -249,6 +249,16 @@
     "textTouch": "Drag a digit and throw it back in, or touch the water to make waves."
   },
   "categories": {
+    "academy": {
+      "label": "Academies",
+      "single": "Academy",
+      "about": "Sites for showcasing courses and enrollment information."
+    },
+    "game": {
+      "label": "Gaming and esports",
+      "single": "Gaming website",
+      "about": "Sites for teams, tournaments and gaming news."
+    },
     "school": {
       "label": "Schools",
       "single": "School",
@@ -383,26 +393,24 @@
         "WordPress dashboard the client edits alone"
       ]
     },
-    "MYKD": {
+    "game": {
       "name": "MYKD Gaming",
-      "headline": "Private boys’ school website, primary and intermediate",
-      "description": "An Arabic-first bilingual school website with a Saudi identity: stages, curriculum with interactive lessons and quizzes, staff, timetable and an admission form sent to the office.",
+      "headline": "Gaming and esports website",
+      "description": "A bilingual Arabic and English site with gaming news, tournaments, team profiles and a gaming gear store.",
       "pages": [
         "Home",
-        "About",
-        "Academic stages",
-        "Curriculum and subject pages",
-        "Staff",
-        "Timetable",
-        "Activities and news",
-        "Admissions",
-        "Contact"
+        "About us",
+        "Tournaments",
+        "Our team",
+        "News",
+        "Contact",
+        "Gaming store"
       ],
       "features": [
-        "Arabic first with a full English version",
-        "6 subjects with self-marking quizzes",
-        "Admission and contact forms with privacy consent",
-        "WordPress dashboard the client edits alone"
+        "Arabic and English support",
+        "Tournament listings",
+        "Team member profiles",
+        "Gaming gear store"
       ]
     },
     "vendora": {
